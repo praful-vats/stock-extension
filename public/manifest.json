@@ -1,25 +1,40 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
-  "icons": [
+  "manifest_version": 3,
+  "version": "1.2",
+  "name": "stock2.0",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Stock Street watchlist",
+    "default_popup": "watchlist.html"
+  },
+  "options_ui": {
+    "page": "watchlist.html",
+    "open_in_tab": true
+  },
+  "host_permissions": ["http://localhost/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
     {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
-    },
-    {
-      "src": "logo192.png",
-      "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "logo512.png",
-      "type": "image/png",
-      "sizes": "512x512"
+      "matches": ["<all_urls>"],
+      "run_at": "document_end",
+      "js": ["/static/js/main.*.js"]
     }
   ],
-  "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "web_accessible_resources": [
+    {
+      "resources": ["index.html"],
+      "matches": ["<all_urls>"]
+    },
+    {
+      "resources": ["static/media/*.ttf"],
+      "matches": ["<all_urls>"]
+    },
+    {
+      "resources": ["static/media/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }
